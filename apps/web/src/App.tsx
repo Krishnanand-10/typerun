@@ -168,16 +168,17 @@ export function App({ controller }: AppProps) {
         </header>
 
         <div className="controls-row">
-          {snippets.map((s) => (
-            <button
-              key={s.id}
-              type="button"
-              className={`retro-btn ${s.id === activeSnippet.id ? "active" : ""}`}
-              onClick={() => controller.dispatch({ type: "select_snippet", snippetId: s.id })}
-            >
-              {s.title}
-            </button>
-          ))}
+          {activeCategory === "code" &&
+            snippets.map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                className={`retro-btn ${s.id === activeSnippet.id ? "active" : ""}`}
+                onClick={() => controller.dispatch({ type: "select_snippet", snippetId: s.id })}
+              >
+                {s.title}
+              </button>
+            ))}
           <button
             type="button"
             className="retro-btn"
