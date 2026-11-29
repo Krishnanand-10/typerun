@@ -72,7 +72,6 @@ export function App({ controller }: AppProps) {
         <header className="pixel-header">
           <div className="brand-title">
             <span>TYPERUN</span>
-            <span className="pixel-badge accent">PIIXPAL</span>
           </div>
 
           <div className="controls-row">
