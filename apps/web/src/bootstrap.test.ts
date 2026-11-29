@@ -1,0 +1,48 @@
+import { describe, expect, it } from "vitest";
+import type { GhostReplay, ReplayStoragePort } from "@typerun/contracts";
+import { createArenaController } from "./bootstrap.js";
+
+function createTestStorage(): ReplayStoragePort {
+  const map = new Map<string, GhostReplay>();
+  return {
+    loadPersonalBest: (id) => map.get(id) ?? null,
+    savePersonalBest: (r) => map.set(r.snippetId, r)
+  };
+}
+
+describe("bootstrap composition root", () => {
+  it("wires typing, ghost replay, and piixpal companion end-to-end", () => {
+    let now = 1000;
+    const controller = createArenaController({
+      clock: { now: () => (now += 80) },
+      storage: createTestStorage(),
+      initialReducedMotion: false
+    });
+
+    const initial = controller.getSnapshot();
+    expect(initial.piixpal.player.mood).toBe("idle");
+    expect(initial.typing.status).toBe("idle");
+
+    for (const ch of initial.activeSnippet.code) {
+      controller.dispatch({ type: "key_char", char: ch });
+    }
+
+    const done = controller.getSnapshot();
+    expect(done.typing.status).toBe("completed");
+    expect(done.typing.metrics.progressPercent).toBe(100);
+    expect(done.ghost.personalBest?.netWpm).toBeGreaterThan(0);
+    expect(done.ghost.shareUrlHash).toMatch(/^#ghost=/);
+    expect(done.piixpal.player.mood).toBe("celebrate");
+  });
+
+  it("respects reducedMotion toggle via ArenaCommand", () => {
+    const controller = createArenaController({
+      clock: { now: () => 500 },
+      storage: createTestStorage(),
+      initialReducedMotion: false
+    });
+
+    controller.dispatch({ type: "set_retro_fx", patch: { reducedMotion: true } });
+    expect(controller.getSnapshot().piixpal.reducedMotion).toBe(true);
+  });
+});

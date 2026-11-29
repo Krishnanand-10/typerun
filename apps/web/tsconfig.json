@@ -1,0 +1,20 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "noEmit": true,
+    "composite": false,
+    "declaration": false,
+    "declarationMap": false,
+    "sourceMap": false
+  },
+  "references": [
+    { "path": "../../packages/contracts" },
+    { "path": "../../packages/snippets" },
+    { "path": "../../packages/typing-engine" },
+    { "path": "../../packages/ghost-replay" },
+    { "path": "../../packages/piixpal-core" }
+  ],
+  "include": ["src"]
+}

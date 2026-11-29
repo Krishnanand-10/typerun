@@ -5,6 +5,7 @@
     { "path": "packages/snippets" },
     { "path": "packages/typing-engine" },
     { "path": "packages/ghost-replay" },
-    { "path": "packages/piixpal-core" }
+    { "path": "packages/piixpal-core" },
+    { "path": "apps/web" }
   ]
 }
