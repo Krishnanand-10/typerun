@@ -1,0 +1,9 @@
+schema: spec-driven
+
+context: |
+  TypeRun is a pnpm workspace with strict contract-only module isolation:
+  - `packages/contracts` contains ONLY pure TypeScript interfaces, typed domain events, and immutable snapshot types (zero runtime logic).
+  - Independent logic modules (`packages/snippets`, `packages/typing-engine`, `packages/ghost-replay`, `packages/piixpal-core`) depend ONLY on `@typerun/contracts` and have zero DOM, Canvas, React, or browser-global imports.
+  - Modules communicate exclusively via inbound commands/inputs and outbound immutable snapshots or typed events.
+  - Only `apps/web/src/bootstrap.ts` wires concrete modules together.
+  - Every pure module requires Vitest unit tests, and `make verify` must pass after every slice.
