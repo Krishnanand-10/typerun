@@ -63,14 +63,24 @@ export function createArenaController(deps: BootstrapDeps): ArenaController {
     });
   }
 
+  function currentVariantFilter(): "standard" | "timed1min" | undefined {
+    if (activeSnippet.category !== "text") return undefined;
+    return timed1Min ? "timed1min" : "standard";
+  }
+
   function getSnapshot(): ArenaSnapshot {
     const typing = typingEngine.getSnapshot();
     const ghost = ghostEngine.getSnapshot();
     const piixpal = piixpalEngine.getSnapshot();
+    const variant = currentVariantFilter();
+    const filtered = catalog.list({
+      language: activeSnippet.language,
+      ...(variant ? { variant } : {})
+    });
     return {
       activeCategory: activeSnippet.category,
       timed1Min,
-      snippets: catalog.list({ language: activeSnippet.language }),
+      snippets: filtered.length > 0 ? filtered : catalog.list({ language: activeSnippet.language }),
       activeSnippet,
       typing,
       ghost,
@@ -151,7 +161,11 @@ export function createArenaController(deps: BootstrapDeps): ArenaController {
 
       switch (command.type) {
         case "select_category": {
-          const list = catalog.list({ category: command.category });
+          const variant = command.category === "text" ? (timed1Min ? "timed1min" : "standard") : undefined;
+          const list = catalog.list({
+            category: command.category,
+            ...(variant ? { variant } : {})
+          });
           const next = list[0];
           if (next) {
             activeSnippet = next;
@@ -163,8 +177,17 @@ export function createArenaController(deps: BootstrapDeps): ArenaController {
           break;
         }
         case "select_language": {
-          const list = catalog.list({ language: command.language });
-          const next = list[0];
+          const variant =
+            command.language === "prose" || command.language === "quotes"
+              ? timed1Min
+                ? "timed1min"
+                : "standard"
+              : undefined;
+          const list = catalog.list({
+            language: command.language,
+            ...(variant ? { variant } : {})
+          });
+          const next = list[0] ?? catalog.list({ language: command.language })[0];
           if (next) {
             activeSnippet = next;
             typingEngine.dispatch({ type: "load_snippet", snippet: next });
@@ -186,7 +209,11 @@ export function createArenaController(deps: BootstrapDeps): ArenaController {
           break;
         }
         case "next_snippet": {
-          const categoryList = catalog.list({ category: activeSnippet.category });
+          const variant = currentVariantFilter();
+          const categoryList = catalog.list({
+            category: activeSnippet.category,
+            ...(variant ? { variant } : {})
+          });
           if (categoryList.length > 0) {
             const idx = categoryList.findIndex((s) => s.id === activeSnippet.id);
             const next = categoryList[(idx + 1) % categoryList.length];
@@ -202,6 +229,15 @@ export function createArenaController(deps: BootstrapDeps): ArenaController {
         }
         case "toggle_1min_mode": {
           timed1Min = !timed1Min;
+          if (activeSnippet.category === "text") {
+            const targetVariant = timed1Min ? "timed1min" : "standard";
+            const candidate = catalog.list({ category: "text", variant: targetVariant })[0];
+            if (candidate) {
+              activeSnippet = candidate;
+              typingEngine.dispatch({ type: "load_snippet", snippet: candidate });
+              ghostEngine.dispatch({ type: "set_snippet", snippetId: candidate.id });
+            }
+          }
           typingEngine.dispatch({
             type: "set_time_limit",
             timeLimitMs: timed1Min ? 60_000 : null

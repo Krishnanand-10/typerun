@@ -7,11 +7,14 @@ export interface IndentConfig {
   readonly width: number;
 }
 
+export type SnippetVariant = "standard" | "timed1min";
+
 export interface CodeSnippet {
   readonly id: string;
   readonly title: string;
   readonly category: SnippetCategory;
   readonly language: SnippetLanguage;
+  readonly variant?: SnippetVariant;
   readonly difficulty: "easy" | "medium" | "hard";
   readonly code: string;
   readonly indent: IndentConfig;
@@ -21,6 +24,7 @@ export interface CodeSnippet {
 export interface SnippetQuery {
   readonly category?: SnippetCategory;
   readonly language?: SnippetLanguage;
+  readonly variant?: SnippetVariant;
   readonly difficulty?: CodeSnippet["difficulty"];
 }
 

@@ -5,18 +5,7 @@ describe("createSnippetCatalog", () => {
   const catalog = createSnippetCatalog();
 
   it("provides at least two snippets for every supported language and separates code vs text", () => {
-    for (const lang of [
-      "rust",
-      "go",
-      "typescript",
-      "regex",
-      "physics",
-      "chemistry",
-      "biology",
-      "science",
-      "prose",
-      "quotes"
-    ] as const) {
+    for (const lang of ["rust", "go", "typescript", "regex", "prose", "quotes"] as const) {
       const items = catalog.list({ language: lang });
       expect(items.length).toBeGreaterThanOrEqual(2);
       expect(items.every((s) => s.language === lang)).toBe(true);
@@ -26,17 +15,26 @@ describe("createSnippetCatalog", () => {
     const textItems = catalog.list({ category: "text" });
     expect(codeItems.every((s) => s.category === "code")).toBe(true);
     expect(textItems.every((s) => s.category === "text")).toBe(true);
-    expect(textItems.length).toBeGreaterThanOrEqual(12);
+    expect(textItems.length).toBeGreaterThanOrEqual(10);
   });
 
-  it("sizes science paragraphs to 10-12 lines (~500-700 chars) typable in one minute", () => {
-    for (const lang of ["physics", "chemistry", "biology", "science"] as const) {
-      const items = catalog.list({ language: lang });
-      for (const item of items) {
-        expect(item.category).toBe("text");
-        expect(item.code.length).toBeGreaterThanOrEqual(480);
-        expect(item.code.length).toBeLessThanOrEqual(720);
-      }
+  it("keeps standard science paragraphs longer than 1-minute timed paragraphs", () => {
+    const standardScience = catalog
+      .list({ category: "text", variant: "standard" })
+      .filter((s) =>
+        s.tags.some((t) => ["physics", "chemistry", "biology", "science"].includes(t))
+      );
+    const timed = catalog.list({ category: "text", variant: "timed1min" });
+
+    expect(standardScience.length).toBeGreaterThanOrEqual(4);
+    expect(timed.length).toBeGreaterThanOrEqual(4);
+
+    for (const item of standardScience) {
+      expect(item.code.length).toBeGreaterThanOrEqual(800);
+    }
+    for (const item of timed) {
+      expect(item.code.length).toBeGreaterThanOrEqual(450);
+      expect(item.code.length).toBeLessThanOrEqual(650);
     }
   });
 

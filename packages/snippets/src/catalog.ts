@@ -157,10 +157,11 @@ export const SNIPPET_CATALOG: readonly CodeSnippet[] = [
     ].join("\n")
   },
   {
-    id: "physics-relativity-spacetime",
-    title: "Physics: Curved Spacetime",
+    id: "prose-curved-spacetime",
+    title: "Curved Spacetime",
     category: "text",
-    language: "physics",
+    language: "prose",
+    variant: "standard",
     difficulty: "medium",
     indent: { style: "spaces", width: 2 },
     tags: ["physics", "relativity"],
@@ -173,34 +174,18 @@ export const SNIPPET_CATALOG: readonly CodeSnippet[] = [
       "navigation depends on correcting for both this gravitational time dilation",
       "and the high orbital speed of each spacecraft every single second. Without",
       "those relativistic adjustments, position fixes on Earth would drift by",
-      "several kilometers each day, turning precision physics into everyday utility."
+      "several kilometers each day, turning precision physics into everyday utility.",
+      "Astronomers also use gravitational lensing, where distant galaxies act as",
+      "giant cosmic magnifying glasses, bending ancient starlight around dense",
+      "clusters of dark matter so telescopes can peer deeper into the early universe."
     ].join(" ")
   },
   {
-    id: "physics-quantum-waves",
-    title: "Physics: Wave-Particle Duality",
+    id: "prose-molecular-bonds",
+    title: "Molecular Bonds",
     category: "text",
-    language: "physics",
-    difficulty: "medium",
-    indent: { style: "spaces", width: 2 },
-    tags: ["physics", "quantum"],
-    code: [
-      "At atomic scales, matter and light refuse to behave like simple solid",
-      "marbles or pure ripples on a pond. An electron fired through a pair of",
-      "microscopic slits produces an interference pattern of bright and dark",
-      "bands, just like overlapping ocean waves. Yet the moment a detector",
-      "measures which slit each electron actually crossed, the interference",
-      "vanishes and individual point impacts appear on the screen. Quantum",
-      "mechanics captures this duality through probability amplitudes that evolve",
-      "smoothly until an interaction forces a definite outcome. Every laser,",
-      "solar cell, and microchip relies on these counterintuitive wave rules."
-    ].join(" ")
-  },
-  {
-    id: "chemistry-covalent-bonds",
-    title: "Chemistry: Molecular Bonds",
-    category: "text",
-    language: "chemistry",
+    language: "prose",
+    variant: "standard",
     difficulty: "medium",
     indent: { style: "spaces", width: 2 },
     tags: ["chemistry", "bonds"],
@@ -213,34 +198,18 @@ export const SNIPPET_CATALOG: readonly CodeSnippet[] = [
       "closer than hydrogen, creating a polar molecule that forms transient",
       "hydrogen bonds with its neighbors. That subtle electrostatic attraction",
       "raises water's boiling point, lets ice float, and allows cells to dissolve",
-      "the nutrients and salts that keep living chemistry running smoothly."
+      "the nutrients and salts that keep living chemistry running smoothly.",
+      "Across biological membranes and industrial catalysts alike, breaking and",
+      "reforming these bonds releases or stores energy in predictable steps,",
+      "connecting subatomic quantum shells directly to the world we can touch."
     ].join(" ")
   },
   {
-    id: "chemistry-catalysis-kinetics",
-    title: "Chemistry: Catalysts & Rates",
+    id: "prose-cellular-power",
+    title: "Cellular Power",
     category: "text",
-    language: "chemistry",
-    difficulty: "medium",
-    indent: { style: "spaces", width: 2 },
-    tags: ["chemistry", "kinetics"],
-    code: [
-      "Even thermodynamically favorable reactions can crawl along imperceptibly",
-      "if colliding molecules lack enough energy to cross the activation barrier.",
-      "A catalyst transforms the pace of chemistry by offering an alternate",
-      "reaction pathway with a much lower energy hill, without being consumed",
-      "in the overall process. Inside industrial reactors, platinum and iron",
-      "surfaces temporarily bind gas molecules and weaken stubborn bonds so",
-      "ammonia or clean exhaust gases form rapidly at practical temperatures.",
-      "In nature, folded protein enzymes perform the same trick with astonishing",
-      "specificity, accelerating vital reactions by factors of millions."
-    ].join(" ")
-  },
-  {
-    id: "biology-mitochondria-atp",
-    title: "Biology: Cellular Power",
-    category: "text",
-    language: "biology",
+    language: "prose",
+    variant: "standard",
     difficulty: "medium",
     indent: { style: "spaces", width: 2 },
     tags: ["biology", "cells"],
@@ -253,54 +222,18 @@ export const SNIPPET_CATALOG: readonly CodeSnippet[] = [
       "membrane, building an electrochemical gradient like water behind a dam.",
       "When those protons rush back through the spinning molecular turbine of",
       "ATP synthase, mechanical rotation snaps phosphate groups onto ADP,",
-      "recharging thousands of fuel molecules per second in every active tissue."
+      "recharging thousands of fuel molecules per second in every active tissue.",
+      "When oxygen runs low during intense effort, cells temporarily switch to",
+      "fermentation pathways to keep glycolysis moving, trading efficiency for",
+      "speed until steady respiration restores the full proton gradient again."
     ].join(" ")
   },
   {
-    id: "biology-dna-transcription",
-    title: "Biology: Reading the Genome",
+    id: "prose-shifting-continents",
+    title: "Shifting Continents",
     category: "text",
-    language: "biology",
-    difficulty: "medium",
-    indent: { style: "spaces", width: 2 },
-    tags: ["biology", "genetics"],
-    code: [
-      "Stored safely inside the cell nucleus, DNA carries an archive of",
-      "instructions written in an alphabet of four chemical bases. Whenever a",
-      "cell needs a specific protein, RNA polymerase latches onto a promoter",
-      "sequence, unzips the double helix locally, and transcribes a matching",
-      "messenger RNA strand. After introns are spliced out and protective caps",
-      "are added, the message exits into the cytoplasm to meet a ribosome.",
-      "Reading three-letter codons in sequence, transfer RNAs deliver matching",
-      "amino acids one by one, folding the growing chain into an enzyme or",
-      "structural fiber tailored to the exact needs of the organism."
-    ].join(" ")
-  },
-  {
-    id: "science-atmospheric-optics",
-    title: "Science: Sky & Scattering",
-    category: "text",
-    language: "science",
-    difficulty: "easy",
-    indent: { style: "spaces", width: 2 },
-    tags: ["science", "optics"],
-    code: [
-      "Sunlight looks pure white when viewed from space, yet it actually blends",
-      "every wavelength of the visible rainbow together. As solar rays enter",
-      "Earth's atmosphere, nitrogen and oxygen molecules scatter short blue",
-      "wavelengths far more strongly than long red ones, a phenomenon called",
-      "Rayleigh scattering. Looking up at midday, we see that scattered blue",
-      "light arriving from every direction across the dome of the sky. Near",
-      "sunset, however, sunlight travels through a much thicker slant of air,",
-      "stripping away most of the blue light before it reaches our eyes and",
-      "leaving warm golds, oranges, and deep crimsons along the horizon."
-    ].join(" ")
-  },
-  {
-    id: "science-plate-tectonics",
-    title: "Science: Shifting Continents",
-    category: "text",
-    language: "science",
+    language: "prose",
+    variant: "standard",
     difficulty: "medium",
     indent: { style: "spaces", width: 2 },
     tags: ["science", "geology"],
@@ -313,7 +246,88 @@ export const SNIPPET_CATALOG: readonly CodeSnippet[] = [
       "new basaltic seafloor and records reversals in Earth's magnetic field.",
       "Where plates converge, ancient oceanic crust dives into deep trenches,",
       "triggering earthquakes, feeding volcanic arcs, and buckling continental",
-      "margins upward into towering mountain ranges over millions of years."
+      "margins upward into towering mountain ranges over millions of years.",
+      "Erosion, rainfall, and ice then carve those young peaks back down into",
+      "river deltas and ocean sediments, completing a planetary recycling loop",
+      "that continuously reshapes coastlines, climates, and habitats across time."
+    ].join(" ")
+  },
+  {
+    id: "timed1min-quantum-waves",
+    title: "1-Min: Wave-Particle Duality",
+    category: "text",
+    language: "prose",
+    variant: "timed1min",
+    difficulty: "medium",
+    indent: { style: "spaces", width: 2 },
+    tags: ["physics", "quantum", "1min"],
+    code: [
+      "At atomic scales, matter and light refuse to behave like simple solid",
+      "marbles or pure ripples on a pond. An electron fired through a pair of",
+      "microscopic slits produces an interference pattern of bright and dark",
+      "bands, just like overlapping ocean waves. Yet the moment a detector",
+      "measures which slit each electron actually crossed, the interference",
+      "vanishes and individual point impacts appear on the screen. Quantum",
+      "mechanics captures this duality through probability amplitudes that evolve",
+      "smoothly until an interaction forces a definite outcome."
+    ].join(" ")
+  },
+  {
+    id: "timed1min-catalysts",
+    title: "1-Min: Catalysts & Rates",
+    category: "text",
+    language: "prose",
+    variant: "timed1min",
+    difficulty: "medium",
+    indent: { style: "spaces", width: 2 },
+    tags: ["chemistry", "kinetics", "1min"],
+    code: [
+      "Even favorable chemical reactions can crawl along imperceptibly if",
+      "colliding molecules lack enough energy to cross the activation barrier.",
+      "A catalyst transforms the pace of chemistry by offering an alternate",
+      "reaction pathway with a much lower energy hill, without being consumed",
+      "in the overall process. Inside industrial reactors, platinum and iron",
+      "surfaces temporarily bind gas molecules and weaken stubborn bonds so",
+      "clean products form rapidly. In nature, folded protein enzymes perform",
+      "the same trick with astonishing specificity every millisecond."
+    ].join(" ")
+  },
+  {
+    id: "timed1min-genome",
+    title: "1-Min: Reading the Genome",
+    category: "text",
+    language: "prose",
+    variant: "timed1min",
+    difficulty: "medium",
+    indent: { style: "spaces", width: 2 },
+    tags: ["biology", "genetics", "1min"],
+    code: [
+      "Stored safely inside the cell nucleus, DNA carries an archive of",
+      "instructions written in an alphabet of four chemical bases. Whenever a",
+      "cell needs a specific protein, RNA polymerase latches onto a promoter",
+      "sequence, unzips the double helix locally, and transcribes a matching",
+      "messenger RNA strand. After splicing, the message exits to meet a",
+      "ribosome, where transfer RNAs deliver matching amino acids one by one",
+      "and fold the growing chain into a working enzyme or structural fiber."
+    ].join(" ")
+  },
+  {
+    id: "timed1min-sky-optics",
+    title: "1-Min: Sky & Scattering",
+    category: "text",
+    language: "quotes",
+    variant: "timed1min",
+    difficulty: "easy",
+    indent: { style: "spaces", width: 2 },
+    tags: ["science", "optics", "1min"],
+    code: [
+      "Sunlight looks pure white from space, yet it blends every wavelength of",
+      "the visible rainbow together. As solar rays enter Earth's atmosphere,",
+      "nitrogen and oxygen molecules scatter short blue wavelengths far more",
+      "strongly than long red ones. Looking up at midday, we see scattered",
+      "blue light arriving from every direction across the sky. Near sunset,",
+      "sunlight travels through a thicker slant of air, stripping away blue",
+      "light and leaving warm golds and crimsons along the horizon."
     ].join(" ")
   },
   {

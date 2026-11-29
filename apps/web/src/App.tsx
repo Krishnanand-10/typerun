@@ -10,14 +10,7 @@ import { AnalyticsPanel } from "./components/AnalyticsPanel.js";
 import { CodeArenaCard } from "./components/CodeArenaCard.js";
 
 const CODE_LANGUAGES: readonly SnippetLanguage[] = ["rust", "go", "typescript", "regex"];
-const TEXT_LANGUAGES: readonly SnippetLanguage[] = [
-  "physics",
-  "chemistry",
-  "biology",
-  "science",
-  "prose",
-  "quotes"
-];
+const TEXT_LANGUAGES: readonly SnippetLanguage[] = ["prose", "quotes"];
 
 const THEMES: readonly { readonly id: ThemeMode; readonly label: string }[] = [
   { id: "dark", label: "PIIXPAL DARK" },

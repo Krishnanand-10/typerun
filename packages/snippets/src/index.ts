@@ -19,6 +19,9 @@ export function createSnippetCatalog(
         if (query.language !== undefined && s.language !== query.language) {
           return false;
         }
+        if (query.variant !== undefined && (s.variant ?? "standard") !== query.variant) {
+          return false;
+        }
         if (query.difficulty !== undefined && s.difficulty !== query.difficulty) {
           return false;
         }

@@ -77,5 +77,6 @@ describe("bootstrap composition root", () => {
     controller.dispatch({ type: "toggle_1min_mode" });
     expect(controller.getSnapshot().timed1Min).toBe(true);
     expect(controller.getSnapshot().typing.remainingMs).toBe(60000);
+    expect(controller.getSnapshot().activeSnippet.variant).toBe("timed1min");
   });
 });
