@@ -10,7 +10,14 @@ import { AnalyticsPanel } from "./components/AnalyticsPanel.js";
 import { CodeArenaCard } from "./components/CodeArenaCard.js";
 
 const CODE_LANGUAGES: readonly SnippetLanguage[] = ["rust", "go", "typescript", "regex"];
-const TEXT_LANGUAGES: readonly SnippetLanguage[] = ["prose", "quotes"];
+const TEXT_LANGUAGES: readonly SnippetLanguage[] = [
+  "physics",
+  "chemistry",
+  "biology",
+  "science",
+  "prose",
+  "quotes"
+];
 
 const THEMES: readonly { readonly id: ThemeMode; readonly label: string }[] = [
   { id: "dark", label: "PIIXPAL DARK" },
@@ -42,8 +49,19 @@ export function App({ controller }: AppProps) {
     };
   }, [controller]);
 
-  const { activeCategory, typing, ghost, activeSnippet, snippets, theme, retroFx } = snapshot;
+  const { activeCategory, timed1Min, typing, ghost, activeSnippet, snippets, theme, retroFx } =
+    snapshot;
   const visibleLanguages = activeCategory === "code" ? CODE_LANGUAGES : TEXT_LANGUAGES;
+
+  useEffect(() => {
+    if (activeCategory === "text" && !timed1Min && typing.status === "completed") {
+      const nextTimer = window.setTimeout(() => {
+        controller.dispatch({ type: "next_snippet" });
+      }, 1200);
+      return () => window.clearTimeout(nextTimer);
+    }
+    return undefined;
+  }, [activeCategory, timed1Min, typing.status, activeSnippet.id, controller]);
   const deltaSign = ghost.delta.timeDeltaMs <= 0 ? "-" : "+";
   const deltaText = ghost.delta.hasGhost
     ? `${deltaSign}${(Math.abs(ghost.delta.timeDeltaMs) / 1000).toFixed(2)}s`
@@ -77,6 +95,13 @@ export function App({ controller }: AppProps) {
                 {cat === "code" ? "CODE" : "TEXT"}
               </button>
             ))}
+            <button
+              type="button"
+              className={`retro-btn ${timed1Min ? "active" : ""}`}
+              onClick={() => controller.dispatch({ type: "toggle_1min_mode" })}
+            >
+              1 MIN
+            </button>
           </div>
 
           <div className="controls-row">
@@ -163,6 +188,13 @@ export function App({ controller }: AppProps) {
           <button
             type="button"
             className="retro-btn"
+            onClick={() => controller.dispatch({ type: "next_snippet" })}
+          >
+            NEXT
+          </button>
+          <button
+            type="button"
+            className="retro-btn"
             onClick={() => controller.dispatch({ type: "reset_run" })}
           >
             RESET [ESC]
@@ -182,6 +214,19 @@ export function App({ controller }: AppProps) {
             <span className="hud-label">ACCURACY</span>
             <span className="hud-value">{typing.metrics.accuracyPercent}%</span>
           </div>
+          {timed1Min && typing.remainingMs !== null && (
+            <div className="hud-cell">
+              <span className="hud-label">1 MIN TIMER</span>
+              <span
+                className="hud-value"
+                style={{
+                  color: typing.remainingMs <= 10_000 ? "var(--error)" : "var(--warn)"
+                }}
+              >
+                {(typing.remainingMs / 1000).toFixed(1)}s
+              </span>
+            </div>
+          )}
           <div className="hud-cell">
             <span className="hud-label">GHOST DELTA</span>
             <span

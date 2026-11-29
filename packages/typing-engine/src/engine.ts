@@ -23,6 +23,7 @@ export function createTypingEngine(initialSnippet: CodeSnippet): TypingEnginePor
   let startTimestampMs: number | null = null;
   let endTimestampMs: number | null = null;
   let lastTimestampMs: number | null = null;
+  let timeLimitMs: number | null = null;
 
   function resetForSnippet(nextSnippet: CodeSnippet): void {
     snippet = nextSnippet;
@@ -74,16 +75,42 @@ export function createTypingEngine(initialSnippet: CodeSnippet): TypingEnginePor
   }
 
   function buildSnapshot(): TypingSnapshot {
+    const metrics = computeMetrics();
+    const remainingMs =
+      timeLimitMs === null ? null : Math.max(0, timeLimitMs - metrics.elapsedMs);
     return {
       snippetId: snippet.id,
       code: snippet.code,
       cursorIndex,
       status,
       charStates: [...charStates],
-      metrics: computeMetrics(),
+      metrics,
       startTimestampMs,
-      endTimestampMs
+      endTimestampMs,
+      timeLimitMs,
+      remainingMs
     };
+  }
+
+  function checkTimeLimit(timestampMs: number, events: TypingEvent[]): boolean {
+    if (
+      status === "running" &&
+      timeLimitMs !== null &&
+      startTimestampMs !== null &&
+      timestampMs - startTimestampMs >= timeLimitMs
+    ) {
+      status = "completed";
+      endTimestampMs = startTimestampMs + timeLimitMs;
+      lastTimestampMs = endTimestampMs;
+      events.push({
+        type: "session_completed",
+        snippetId: snippet.id,
+        metrics: computeMetrics(),
+        timestampMs: endTimestampMs
+      });
+      return true;
+    }
+    return false;
   }
 
   function applyChar(char: string, timestampMs: number, events: TypingEvent[]): void {
@@ -95,6 +122,8 @@ export function createTypingEngine(initialSnippet: CodeSnippet): TypingEnginePor
       status = "running";
       startTimestampMs = timestampMs;
       events.push({ type: "session_started", snippetId: snippet.id, timestampMs });
+    } else if (checkTimeLimit(timestampMs, events)) {
+      return;
     }
 
     const expected = snippet.code[cursorIndex] ?? "";
@@ -171,6 +200,12 @@ export function createTypingEngine(initialSnippet: CodeSnippet): TypingEnginePor
           events.push({ type: "session_reset", snippetId: snippet.id });
           break;
         }
+        case "set_time_limit": {
+          timeLimitMs = command.timeLimitMs;
+          resetForSnippet(snippet);
+          events.push({ type: "session_reset", snippetId: snippet.id });
+          break;
+        }
         case "reset": {
           resetForSnippet(snippet);
           events.push({ type: "session_reset", snippetId: snippet.id });
@@ -195,7 +230,12 @@ export function createTypingEngine(initialSnippet: CodeSnippet): TypingEnginePor
         }
         case "tick": {
           if (status === "running") {
-            lastTimestampMs = Math.max(lastTimestampMs ?? command.timestampMs, command.timestampMs);
+            if (!checkTimeLimit(command.timestampMs, events)) {
+              lastTimestampMs = Math.max(
+                lastTimestampMs ?? command.timestampMs,
+                command.timestampMs
+              );
+            }
           }
           break;
         }

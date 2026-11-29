@@ -90,4 +90,21 @@ describe("createTypingEngine", () => {
     expect(resetRes.snapshot.cursorIndex).toBe(0);
     expect(resetRes.events[0]?.type).toBe("session_reset");
   });
+
+  it("enforces 1-minute timeLimitMs countdown and auto-completes at 60000ms", () => {
+    const engine = createTypingEngine(SAMPLE_SNIPPET);
+    engine.dispatch({ type: "set_time_limit", timeLimitMs: 60000 });
+    expect(engine.getSnapshot().remainingMs).toBe(60000);
+
+    engine.dispatch({ type: "type_char", char: "f", timestampMs: 1000 });
+    const mid = engine.dispatch({ type: "tick", timestampMs: 31000 });
+    expect(mid.snapshot.status).toBe("running");
+    expect(mid.snapshot.remainingMs).toBe(30000);
+
+    const end = engine.dispatch({ type: "tick", timestampMs: 62000 });
+    expect(end.snapshot.status).toBe("completed");
+    expect(end.snapshot.remainingMs).toBe(0);
+    expect(end.snapshot.metrics.elapsedMs).toBe(60000);
+    expect(end.events.some((e) => e.type === "session_completed")).toBe(true);
+  });
 });

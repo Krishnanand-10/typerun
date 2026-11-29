@@ -1,6 +1,16 @@
 export type SnippetCategory = "code" | "text";
 
-export type SnippetLanguage = "rust" | "go" | "typescript" | "regex" | "prose" | "quotes";
+export type SnippetLanguage =
+  | "rust"
+  | "go"
+  | "typescript"
+  | "regex"
+  | "physics"
+  | "chemistry"
+  | "biology"
+  | "science"
+  | "prose"
+  | "quotes";
 
 export type ThemeMode =
   | "dark"

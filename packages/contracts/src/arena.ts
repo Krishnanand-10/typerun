@@ -12,6 +12,7 @@ import type { TypingSnapshot } from "./typing.js";
 
 export interface ArenaSnapshot {
   readonly activeCategory: SnippetCategory;
+  readonly timed1Min: boolean;
   readonly snippets: readonly CodeSnippet[];
   readonly activeSnippet: CodeSnippet;
   readonly typing: TypingSnapshot;
@@ -25,6 +26,8 @@ export type ArenaCommand =
   | { readonly type: "select_category"; readonly category: SnippetCategory }
   | { readonly type: "select_language"; readonly language: SnippetLanguage }
   | { readonly type: "select_snippet"; readonly snippetId: string }
+  | { readonly type: "next_snippet" }
+  | { readonly type: "toggle_1min_mode" }
   | { readonly type: "key_char"; readonly char: string }
   | { readonly type: "key_backspace" }
   | { readonly type: "key_enter" }

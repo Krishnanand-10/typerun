@@ -61,4 +61,21 @@ describe("bootstrap composition root", () => {
     controller.dispatch({ type: "set_theme", theme: "dracula" });
     expect(controller.getSnapshot().theme).toBe("dracula");
   });
+
+  it("rotates paragraphs with next_snippet and toggles 1-min timed mode", () => {
+    const controller = createArenaController({
+      clock: { now: () => 1000 },
+      storage: createTestStorage(),
+      initialReducedMotion: false
+    });
+
+    controller.dispatch({ type: "select_category", category: "text" });
+    const firstId = controller.getSnapshot().activeSnippet.id;
+    controller.dispatch({ type: "next_snippet" });
+    expect(controller.getSnapshot().activeSnippet.id).not.toBe(firstId);
+
+    controller.dispatch({ type: "toggle_1min_mode" });
+    expect(controller.getSnapshot().timed1Min).toBe(true);
+    expect(controller.getSnapshot().typing.remainingMs).toBe(60000);
+  });
 });

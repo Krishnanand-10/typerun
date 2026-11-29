@@ -36,6 +36,7 @@ export function createArenaController(deps: BootstrapDeps): ArenaController {
   const piixpalEngine = createPiixpalEngine(deps.initialReducedMotion ?? false);
 
   let theme: ThemeMode = "dark";
+  let timed1Min = false;
   let retroFx: RetroFxSettings = {
     scanlines: true,
     dither: true,
@@ -68,6 +69,7 @@ export function createArenaController(deps: BootstrapDeps): ArenaController {
     const piixpal = piixpalEngine.getSnapshot();
     return {
       activeCategory: activeSnippet.category,
+      timed1Min,
       snippets: catalog.list({ language: activeSnippet.language }),
       activeSnippet,
       typing,
@@ -183,6 +185,33 @@ export function createArenaController(deps: BootstrapDeps): ArenaController {
           }
           break;
         }
+        case "next_snippet": {
+          const categoryList = catalog.list({ category: activeSnippet.category });
+          if (categoryList.length > 0) {
+            const idx = categoryList.findIndex((s) => s.id === activeSnippet.id);
+            const next = categoryList[(idx + 1) % categoryList.length];
+            if (next) {
+              activeSnippet = next;
+              typingEngine.dispatch({ type: "load_snippet", snippet: next });
+              const ghost = ghostEngine.dispatch({ type: "set_snippet", snippetId: next.id });
+              piixpalEngine.dispatch({ type: "reset" });
+              syncGhostPal(0, false, ghost.activeGhost !== null);
+            }
+          }
+          break;
+        }
+        case "toggle_1min_mode": {
+          timed1Min = !timed1Min;
+          typingEngine.dispatch({
+            type: "set_time_limit",
+            timeLimitMs: timed1Min ? 60_000 : null
+          });
+          ghostEngine.dispatch({ type: "reset_run" });
+          piixpalEngine.dispatch({ type: "reset" });
+          const ghost = ghostEngine.getSnapshot();
+          syncGhostPal(0, false, ghost.activeGhost !== null);
+          break;
+        }
         case "key_char": {
           const res = typingEngine.dispatch({
             type: "type_char",
@@ -259,6 +288,9 @@ export function createArenaController(deps: BootstrapDeps): ArenaController {
         }
         case "tick": {
           const typingRes = typingEngine.dispatch({ type: "tick", timestampMs: now });
+          if (typingRes.events.length > 0) {
+            handleTypingEvents(typingRes.events);
+          }
           const ghost = ghostEngine.dispatch({
             type: "tick_playback",
             elapsedMs: typingRes.snapshot.metrics.elapsedMs,

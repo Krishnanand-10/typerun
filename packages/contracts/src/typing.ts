@@ -49,10 +49,13 @@ export interface TypingSnapshot {
   readonly metrics: TypingMetrics;
   readonly startTimestampMs: number | null;
   readonly endTimestampMs: number | null;
+  readonly timeLimitMs: number | null;
+  readonly remainingMs: number | null;
 }
 
 export type TypingCommand =
   | { readonly type: "load_snippet"; readonly snippet: CodeSnippet }
+  | { readonly type: "set_time_limit"; readonly timeLimitMs: number | null }
   | { readonly type: "type_char"; readonly char: string; readonly timestampMs: number }
   | { readonly type: "backspace"; readonly timestampMs: number }
   | { readonly type: "smart_enter"; readonly insertedText: string; readonly timestampMs: number }
