@@ -13,6 +13,9 @@ export function createSnippetCatalog(
         return snippets;
       }
       return snippets.filter((s) => {
+        if (query.category !== undefined && s.category !== query.category) {
+          return false;
+        }
         if (query.language !== undefined && s.language !== query.language) {
           return false;
         }

@@ -1,6 +1,17 @@
-export type SnippetLanguage = "rust" | "go" | "typescript" | "regex";
+export type SnippetCategory = "code" | "text";
 
-export type ThemeMode = "dark" | "light";
+export type SnippetLanguage = "rust" | "go" | "typescript" | "regex" | "prose" | "quotes";
+
+export type ThemeMode =
+  | "dark"
+  | "light"
+  | "dracula"
+  | "nord"
+  | "gruvbox"
+  | "tokyo-night"
+  | "catppuccin"
+  | "amber-crt"
+  | "phosphor-crt";
 
 export interface RetroFxSettings {
   readonly scanlines: boolean;

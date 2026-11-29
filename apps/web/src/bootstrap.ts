@@ -67,6 +67,7 @@ export function createArenaController(deps: BootstrapDeps): ArenaController {
     const ghost = ghostEngine.getSnapshot();
     const piixpal = piixpalEngine.getSnapshot();
     return {
+      activeCategory: activeSnippet.category,
       snippets: catalog.list({ language: activeSnippet.language }),
       activeSnippet,
       typing,
@@ -147,6 +148,18 @@ export function createArenaController(deps: BootstrapDeps): ArenaController {
       const now = deps.clock.now();
 
       switch (command.type) {
+        case "select_category": {
+          const list = catalog.list({ category: command.category });
+          const next = list[0];
+          if (next) {
+            activeSnippet = next;
+            typingEngine.dispatch({ type: "load_snippet", snippet: next });
+            const ghost = ghostEngine.dispatch({ type: "set_snippet", snippetId: next.id });
+            piixpalEngine.dispatch({ type: "reset" });
+            syncGhostPal(0, false, ghost.activeGhost !== null);
+          }
+          break;
+        }
         case "select_language": {
           const list = catalog.list({ language: command.language });
           const next = list[0];

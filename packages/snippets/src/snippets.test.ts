@@ -4,12 +4,18 @@ import { createSnippetCatalog } from "./index.js";
 describe("createSnippetCatalog", () => {
   const catalog = createSnippetCatalog();
 
-  it("provides at least two snippets for every supported language", () => {
-    for (const lang of ["rust", "go", "typescript", "regex"] as const) {
+  it("provides at least two snippets for every supported language and separates code vs text", () => {
+    for (const lang of ["rust", "go", "typescript", "regex", "prose", "quotes"] as const) {
       const items = catalog.list({ language: lang });
       expect(items.length).toBeGreaterThanOrEqual(2);
       expect(items.every((s) => s.language === lang)).toBe(true);
     }
+
+    const codeItems = catalog.list({ category: "code" });
+    const textItems = catalog.list({ category: "text" });
+    expect(codeItems.every((s) => s.category === "code")).toBe(true);
+    expect(textItems.every((s) => s.category === "text")).toBe(true);
+    expect(textItems.length).toBeGreaterThanOrEqual(4);
   });
 
   it("filters by language and difficulty", () => {

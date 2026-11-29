@@ -4,6 +4,7 @@ export const SNIPPET_CATALOG: readonly CodeSnippet[] = [
   {
     id: "rust-binary-search",
     title: "Rust Binary Search",
+    category: "code",
     language: "rust",
     difficulty: "medium",
     indent: { style: "spaces", width: 4 },
@@ -26,6 +27,7 @@ export const SNIPPET_CATALOG: readonly CodeSnippet[] = [
   {
     id: "rust-result-map",
     title: "Rust Result Parser",
+    category: "code",
     language: "rust",
     difficulty: "easy",
     indent: { style: "spaces", width: 4 },
@@ -41,6 +43,7 @@ export const SNIPPET_CATALOG: readonly CodeSnippet[] = [
   {
     id: "go-worker-pool",
     title: "Go Worker Fan-Out",
+    category: "code",
     language: "go",
     difficulty: "medium",
     indent: { style: "tab", width: 4 },
@@ -66,6 +69,7 @@ export const SNIPPET_CATALOG: readonly CodeSnippet[] = [
   {
     id: "go-http-health",
     title: "Go Health Handler",
+    category: "code",
     language: "go",
     difficulty: "easy",
     indent: { style: "tab", width: 4 },
@@ -84,6 +88,7 @@ export const SNIPPET_CATALOG: readonly CodeSnippet[] = [
   {
     id: "ts-debounce",
     title: "TypeScript Debounce",
+    category: "code",
     language: "typescript",
     difficulty: "easy",
     indent: { style: "spaces", width: 2 },
@@ -104,6 +109,7 @@ export const SNIPPET_CATALOG: readonly CodeSnippet[] = [
   {
     id: "ts-lru-get",
     title: "TypeScript Map LRU",
+    category: "code",
     language: "typescript",
     difficulty: "medium",
     indent: { style: "spaces", width: 2 },
@@ -125,6 +131,7 @@ export const SNIPPET_CATALOG: readonly CodeSnippet[] = [
   {
     id: "regex-semver",
     title: "Regex SemVer Matcher",
+    category: "code",
     language: "regex",
     difficulty: "hard",
     indent: { style: "spaces", width: 2 },
@@ -138,6 +145,7 @@ export const SNIPPET_CATALOG: readonly CodeSnippet[] = [
   {
     id: "regex-ipv4-cidr",
     title: "Regex IPv4 & Port",
+    category: "code",
     language: "regex",
     difficulty: "medium",
     indent: { style: "spaces", width: 2 },
@@ -147,5 +155,45 @@ export const SNIPPET_CATALOG: readonly CodeSnippet[] = [
       "(?:25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)",
       "(?::(?<port>6553[0-5]|655[0-2]\\d|65[0-4]\\d{2}|6[0-4]\\d{3}|[1-5]\\d{4}|[1-9]\\d{0,3}))?$"
     ].join("\n")
+  },
+  {
+    id: "prose-craft-systems",
+    title: "Calm Systems Prose",
+    category: "text",
+    language: "prose",
+    difficulty: "easy",
+    indent: { style: "spaces", width: 2 },
+    tags: ["engineering", "flow"],
+    code: "Good software feels quiet under your hands. Every keystroke lands without friction, every boundary stays clear, and small reliable parts compose into systems you can trust years later."
+  },
+  {
+    id: "prose-retro-terminal",
+    title: "Phosphor & Paper",
+    category: "text",
+    language: "prose",
+    difficulty: "medium",
+    indent: { style: "spaces", width: 2 },
+    tags: ["retro", "rhythm"],
+    code: "Before glass screens glowed with millions of colors, a crisp grid of amber or green phosphor taught programmers to value clarity. High contrast, sharp edges, and zero clutter still make every word easier to read at full speed."
+  },
+  {
+    id: "quotes-knuth-simplicity",
+    title: "Engineering Maxims",
+    category: "text",
+    language: "quotes",
+    difficulty: "easy",
+    indent: { style: "spaces", width: 2 },
+    tags: ["quotes", "clarity"],
+    code: "Simplicity is prerequisite for reliability. Make each program do one thing well, and measure twice before optimizing the path you only guessed was slow."
+  },
+  {
+    id: "quotes-rhythm-focus",
+    title: "Steady Cadence",
+    category: "text",
+    language: "quotes",
+    difficulty: "medium",
+    indent: { style: "spaces", width: 2 },
+    tags: ["quotes", "typing"],
+    code: "Speed follows accuracy, never the other way around. Keep your shoulders relaxed, read two words ahead of your cursor, and let rhythm carry you past every punctuation mark."
   }
 ];

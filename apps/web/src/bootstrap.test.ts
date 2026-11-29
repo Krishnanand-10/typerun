@@ -45,4 +45,20 @@ describe("bootstrap composition root", () => {
     controller.dispatch({ type: "set_retro_fx", patch: { reducedMotion: true } });
     expect(controller.getSnapshot().piixpal.reducedMotion).toBe(true);
   });
+
+  it("switches between code and text categories and applies web themes", () => {
+    const controller = createArenaController({
+      clock: { now: () => 500 },
+      storage: createTestStorage(),
+      initialReducedMotion: false
+    });
+
+    expect(controller.getSnapshot().activeCategory).toBe("code");
+    controller.dispatch({ type: "select_category", category: "text" });
+    expect(controller.getSnapshot().activeCategory).toBe("text");
+    expect(controller.getSnapshot().activeSnippet.category).toBe("text");
+
+    controller.dispatch({ type: "set_theme", theme: "dracula" });
+    expect(controller.getSnapshot().theme).toBe("dracula");
+  });
 });

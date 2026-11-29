@@ -5,6 +5,7 @@ import { createTypingEngine } from "./index.js";
 const SAMPLE_SNIPPET: CodeSnippet = {
   id: "test-rust",
   title: "Test Rust",
+  category: "code",
   language: "rust",
   difficulty: "easy",
   indent: { style: "spaces", width: 2 },

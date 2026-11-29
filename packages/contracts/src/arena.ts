@@ -1,10 +1,17 @@
-import type { RetroFxSettings, SnippetLanguage, ThemeMode, Unsubscribe } from "./common.js";
+import type {
+  RetroFxSettings,
+  SnippetCategory,
+  SnippetLanguage,
+  ThemeMode,
+  Unsubscribe
+} from "./common.js";
 import type { GhostSnapshot } from "./ghost.js";
 import type { PiixpalSnapshot } from "./piixpal.js";
 import type { CodeSnippet } from "./snippets.js";
 import type { TypingSnapshot } from "./typing.js";
 
 export interface ArenaSnapshot {
+  readonly activeCategory: SnippetCategory;
   readonly snippets: readonly CodeSnippet[];
   readonly activeSnippet: CodeSnippet;
   readonly typing: TypingSnapshot;
@@ -15,6 +22,7 @@ export interface ArenaSnapshot {
 }
 
 export type ArenaCommand =
+  | { readonly type: "select_category"; readonly category: SnippetCategory }
   | { readonly type: "select_language"; readonly language: SnippetLanguage }
   | { readonly type: "select_snippet"; readonly snippetId: string }
   | { readonly type: "key_char"; readonly char: string }

@@ -1,4 +1,4 @@
-import type { SnippetLanguage } from "./common.js";
+import type { SnippetCategory, SnippetLanguage } from "./common.js";
 
 export type IndentStyle = "spaces" | "tab";
 
@@ -10,6 +10,7 @@ export interface IndentConfig {
 export interface CodeSnippet {
   readonly id: string;
   readonly title: string;
+  readonly category: SnippetCategory;
   readonly language: SnippetLanguage;
   readonly difficulty: "easy" | "medium" | "hard";
   readonly code: string;
@@ -18,6 +19,7 @@ export interface CodeSnippet {
 }
 
 export interface SnippetQuery {
+  readonly category?: SnippetCategory;
   readonly language?: SnippetLanguage;
   readonly difficulty?: CodeSnippet["difficulty"];
 }

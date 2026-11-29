@@ -1,9 +1,28 @@
 import { useEffect, useState } from "react";
-import type { ArenaController, ArenaSnapshot, SnippetLanguage } from "@typerun/contracts";
+import type {
+  ArenaController,
+  ArenaSnapshot,
+  SnippetCategory,
+  SnippetLanguage,
+  ThemeMode
+} from "@typerun/contracts";
 import { AnalyticsPanel } from "./components/AnalyticsPanel.js";
 import { CodeArenaCard } from "./components/CodeArenaCard.js";
 
-const LANGUAGES: readonly SnippetLanguage[] = ["rust", "go", "typescript", "regex"];
+const CODE_LANGUAGES: readonly SnippetLanguage[] = ["rust", "go", "typescript", "regex"];
+const TEXT_LANGUAGES: readonly SnippetLanguage[] = ["prose", "quotes"];
+
+const THEMES: readonly { readonly id: ThemeMode; readonly label: string }[] = [
+  { id: "dark", label: "PIIXPAL DARK" },
+  { id: "light", label: "PIIXPAL PAPER" },
+  { id: "dracula", label: "DRACULA" },
+  { id: "nord", label: "NORD" },
+  { id: "gruvbox", label: "GRUVBOX" },
+  { id: "tokyo-night", label: "TOKYO NIGHT" },
+  { id: "catppuccin", label: "CATPPUCCIN" },
+  { id: "amber-crt", label: "AMBER CRT" },
+  { id: "phosphor-crt", label: "PHOSPHOR CRT" }
+];
 
 interface AppProps {
   readonly controller: ArenaController;
@@ -23,7 +42,8 @@ export function App({ controller }: AppProps) {
     };
   }, [controller]);
 
-  const { typing, ghost, activeSnippet, snippets, theme, retroFx } = snapshot;
+  const { activeCategory, typing, ghost, activeSnippet, snippets, theme, retroFx } = snapshot;
+  const visibleLanguages = activeCategory === "code" ? CODE_LANGUAGES : TEXT_LANGUAGES;
   const deltaSign = ghost.delta.timeDeltaMs <= 0 ? "-" : "+";
   const deltaText = ghost.delta.hasGhost
     ? `${deltaSign}${(Math.abs(ghost.delta.timeDeltaMs) / 1000).toFixed(2)}s`
@@ -47,7 +67,20 @@ export function App({ controller }: AppProps) {
           </div>
 
           <div className="controls-row">
-            {LANGUAGES.map((lang) => (
+            {(["code", "text"] as readonly SnippetCategory[]).map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                className={`retro-btn ${activeCategory === cat ? "active" : ""}`}
+                onClick={() => controller.dispatch({ type: "select_category", category: cat })}
+              >
+                {cat === "code" ? "CODE" : "TEXT"}
+              </button>
+            ))}
+          </div>
+
+          <div className="controls-row">
+            {visibleLanguages.map((lang) => (
               <button
                 key={lang}
                 type="button"
@@ -96,18 +129,23 @@ export function App({ controller }: AppProps) {
             >
               CALM
             </button>
-            <button
-              type="button"
+            <select
+              aria-label="Color theme"
               className="retro-btn"
-              onClick={() =>
+              value={theme}
+              onChange={(e) =>
                 controller.dispatch({
                   type: "set_theme",
-                  theme: theme === "dark" ? "light" : "dark"
+                  theme: e.target.value as ThemeMode
                 })
               }
             >
-              {theme === "dark" ? "LIGHT" : "DARK"}
-            </button>
+              {THEMES.map((t) => (
+                <option key={t.id} value={t.id}>
+                  {t.label}
+                </option>
+              ))}
+            </select>
           </div>
         </header>
 
