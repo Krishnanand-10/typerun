@@ -26,6 +26,12 @@ importers:
 
   packages/contracts: {}
 
+  packages/snippets:
+    dependencies:
+      '@typerun/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+
 packages:
 
   '@esbuild/aix-ppc64@0.28.2':
