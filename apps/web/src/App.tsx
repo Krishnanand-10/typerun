@@ -53,10 +53,11 @@ export function App({ controller }: AppProps) {
     }
     return undefined;
   }, [activeCategory, timed1Min, typing.status, activeSnippet.id, controller]);
-  const deltaSign = ghost.delta.timeDeltaMs <= 0 ? "-" : "+";
   const deltaText = ghost.delta.hasGhost
-    ? `${deltaSign}${(Math.abs(ghost.delta.timeDeltaMs) / 1000).toFixed(2)}s`
-    : "--";
+    ? `${(Math.abs(ghost.delta.timeDeltaMs) / 1000).toFixed(2)}s ${
+        ghost.delta.timeDeltaMs <= 0 ? "AHEAD" : "BEHIND"
+      }`
+    : "NO PB YET";
 
   const shellClasses = [
     "arena-shell",
@@ -214,10 +215,11 @@ export function App({ controller }: AppProps) {
             </div>
           )}
           <div className="hud-cell">
-            <span className="hud-label">GHOST DELTA</span>
+            <span className="hud-label">VS BEST PACE</span>
             <span
               className="hud-value"
               style={{
+                fontSize: ghost.delta.hasGhost ? "20px" : "16px",
                 color: !ghost.delta.hasGhost
                   ? "var(--fg-muted)"
                   : ghost.delta.timeDeltaMs <= 0
