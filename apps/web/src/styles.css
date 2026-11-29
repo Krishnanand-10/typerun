@@ -143,10 +143,11 @@ body,
 .arena-shell {
   position: relative;
   min-height: 100vh;
-  padding: 20px 24px 24px;
+  padding: 24px 20px 48px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 20px;
 }
 
 .fx-dither {
@@ -171,11 +172,10 @@ body,
 
 .arena-container {
   width: 100%;
-  max-width: 1120px;
-  flex: 1;
+  max-width: 960px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
 }
 
 .pixel-header {
@@ -292,9 +292,6 @@ body,
 .code-card-wrap {
   position: relative;
   margin-top: 38px;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
 }
 
 .piixpal-overlay {
@@ -341,13 +338,10 @@ body,
 
 .code-card {
   position: relative;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
   background: var(--surface);
   border: 2px solid var(--border);
   border-radius: 2px;
-  padding: 24px;
+  padding: 20px;
   outline: none;
 }
 
