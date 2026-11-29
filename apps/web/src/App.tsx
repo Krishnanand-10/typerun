@@ -10,7 +10,6 @@ import { AnalyticsPanel } from "./components/AnalyticsPanel.js";
 import { CodeArenaCard } from "./components/CodeArenaCard.js";
 
 const CODE_LANGUAGES: readonly SnippetLanguage[] = ["rust", "go", "typescript", "regex"];
-const TEXT_LANGUAGES: readonly SnippetLanguage[] = ["prose", "quotes"];
 
 const THEMES: readonly { readonly id: ThemeMode; readonly label: string }[] = [
   { id: "dark", label: "PIIXPAL DARK" },
@@ -44,7 +43,6 @@ export function App({ controller }: AppProps) {
 
   const { activeCategory, timed1Min, typing, ghost, activeSnippet, snippets, theme, retroFx } =
     snapshot;
-  const visibleLanguages = activeCategory === "code" ? CODE_LANGUAGES : TEXT_LANGUAGES;
 
   useEffect(() => {
     if (activeCategory === "text" && !timed1Min && typing.status === "completed") {
@@ -97,18 +95,20 @@ export function App({ controller }: AppProps) {
             </button>
           </div>
 
-          <div className="controls-row">
-            {visibleLanguages.map((lang) => (
-              <button
-                key={lang}
-                type="button"
-                className={`retro-btn ${activeSnippet.language === lang ? "active" : ""}`}
-                onClick={() => controller.dispatch({ type: "select_language", language: lang })}
-              >
-                {lang}
-              </button>
-            ))}
-          </div>
+          {activeCategory === "code" && (
+            <div className="controls-row">
+              {CODE_LANGUAGES.map((lang) => (
+                <button
+                  key={lang}
+                  type="button"
+                  className={`retro-btn ${activeSnippet.language === lang ? "active" : ""}`}
+                  onClick={() => controller.dispatch({ type: "select_language", language: lang })}
+                >
+                  {lang}
+                </button>
+              ))}
+            </div>
+          )}
 
           <div className="controls-row">
             <button
