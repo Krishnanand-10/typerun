@@ -181,13 +181,6 @@ export function App({ controller }: AppProps) {
           <button
             type="button"
             className="retro-btn"
-            onClick={() => controller.dispatch({ type: "next_snippet" })}
-          >
-            NEXT
-          </button>
-          <button
-            type="button"
-            className="retro-btn"
             onClick={() => controller.dispatch({ type: "reset_run" })}
           >
             RESET [ESC]

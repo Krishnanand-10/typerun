@@ -71,7 +71,7 @@ describe("bootstrap composition root", () => {
 
     controller.dispatch({ type: "select_category", category: "text" });
     const firstId = controller.getSnapshot().activeSnippet.id;
-    controller.dispatch({ type: "next_snippet" });
+    controller.dispatch({ type: "reset_run" });
     expect(controller.getSnapshot().activeSnippet.id).not.toBe(firstId);
 
     controller.dispatch({ type: "toggle_1min_mode" });

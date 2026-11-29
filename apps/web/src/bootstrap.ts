@@ -293,6 +293,25 @@ export function createArenaController(deps: BootstrapDeps): ArenaController {
           break;
         }
         case "reset_run": {
+          if (activeSnippet.category === "text") {
+            const variant = currentVariantFilter();
+            const categoryList = catalog.list({
+              category: "text",
+              ...(variant ? { variant } : {})
+            });
+            if (categoryList.length > 0) {
+              const idx = categoryList.findIndex((s) => s.id === activeSnippet.id);
+              const next = categoryList[(idx + 1) % categoryList.length];
+              if (next) {
+                activeSnippet = next;
+                typingEngine.dispatch({ type: "load_snippet", snippet: next });
+                const ghost = ghostEngine.dispatch({ type: "set_snippet", snippetId: next.id });
+                piixpalEngine.dispatch({ type: "reset" });
+                syncGhostPal(0, false, ghost.activeGhost !== null);
+                break;
+              }
+            }
+          }
           const res = typingEngine.dispatch({ type: "reset" });
           handleTypingEvents(res.events);
           break;
