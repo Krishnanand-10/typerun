@@ -26,6 +26,12 @@ importers:
 
   packages/contracts: {}
 
+  packages/ghost-replay:
+    dependencies:
+      '@typerun/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+
   packages/snippets:
     dependencies:
       '@typerun/contracts':
